@@ -63,7 +63,7 @@
         "storybook": "^11.0.0",
         "storybook-addon-mock-date": "^4.0.0",
         "tailwindcss": "^4.3.2",
-        "typescript": "^7.0.0",
+        "typescript": "^6.0.0",
         "typescript-eslint": "^8.62.1",
         "vite": "^8.0.8",
         "vitest": "^5.0.0"
@@ -72,5 +72,10 @@
         "workerDirectory": [
             ".storybook/static"
         ]
+    },
+    "overrides": {
+        "eslint-plugin-react": {
+            "eslint": "$eslint"
+        }
     }
 }

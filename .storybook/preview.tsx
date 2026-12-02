@@ -1,6 +1,6 @@
 import type { Preview } from "@storybook/nextjs-vite";
 import { sb } from "storybook/test";
-import { initialize as initializeMSW, mswLoader } from "msw-storybook-addon";
+import { mswLoader } from "msw-storybook-addon/csf3";
 import { ThemeProvider } from "../app/components/contexts/ThemeContext.tsx";
 
 import "../app/globals.css";
@@ -8,16 +8,6 @@ import "../app/globals.css";
 sb.mock(import("../app/services/geolocationService.ts"), { spy: true });
 sb.mock(import("../app/components/contexts/AstronomyContext.tsx"), { spy: true });
 sb.mock(import("suncalc"), { spy: true });
-
-initializeMSW({
-    onUnhandledRequest: "bypass",
-    serviceWorker: {
-        // Reduce service worker scope to minimise overhead
-        options: {
-            scope: "/",
-        },
-    },
-});
 
 const preview: Preview = {
     parameters: {
@@ -43,7 +33,7 @@ const preview: Preview = {
         ),
     ],
     beforeEach: () => localStorage.setItem("theme", "light"),
-    loaders: [mswLoader],
+    loaders: [mswLoader()],
     tags: ["autodocs"],
 };
 

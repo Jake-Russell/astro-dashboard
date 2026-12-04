@@ -82,9 +82,25 @@ export const SuccessSearchingLocation: Story = {
     ...Default,
     play: async ({ canvas, userEvent }) => {
         const input = canvas.getByTestId("location-input");
-
         await userEvent.type(input, "Test Location");
         await userEvent.click(canvas.getByTestId("search-button"));
+    },
+};
+
+export const WithOfflineError: Story = {
+    ...SuccessSearchingLocation,
+    beforeEach() {
+        const wasOnline = navigator.onLine;
+        Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
+
+        return () =>
+            Object.defineProperty(navigator, "onLine", {
+                configurable: true,
+                value: wasOnline,
+            });
+    },
+    parameters: {
+        msw: { handlers: [http.get("/api/location/search", () => HttpResponse.error())] },
     },
 };
 

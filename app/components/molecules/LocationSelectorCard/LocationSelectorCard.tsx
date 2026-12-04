@@ -210,56 +210,54 @@ export const LocationSelectorCard: FunctionComponent = () => {
                                     {activeError.message}
                                 </p>
 
-                                <div className="mt-4 flex flex-wrap gap-2">
-                                    {activeError.type === "location" && geolocationErrorCode && (
-                                        <>
-                                            {canRetryGeolocation && (
-                                                <button
-                                                    type="button"
-                                                    onClick={handleUseLocation}
-                                                    disabled={isLoading}
-                                                    data-testid="retry-location-button"
-                                                    className="rounded-lg bg-(--accent-tertiary) px-4 py-2 text-sm font-semibold text-white hover:opacity-90 hover:shadow-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition[opacity, shadow] duration-200"
-                                                >
-                                                    Try again
-                                                </button>
-                                            )}
-
+                                {activeError.type === "location" && geolocationErrorCode && (
+                                    <div className="mt-4 flex flex-wrap gap-2">
+                                        {canRetryGeolocation && (
                                             <button
                                                 type="button"
-                                                onClick={handleSearchInsteadClick}
-                                                data-testid="search-location-button"
-                                                className="rounded-lg border border-(--card-border) bg-background px-4 py-2 text-sm font-semibold text-foreground cursor-pointer hover:border-(--accent-primary) hover:text-(--accent-primary) transition[border, color] duration-200"
-                                            >
-                                                Search instead
-                                            </button>
-                                        </>
-                                    )}
-
-                                    {activeError.type === "weather" && (
-                                        <>
-                                            <button
-                                                type="button"
-                                                onClick={handleRetryWeather}
+                                                onClick={handleUseLocation}
                                                 disabled={isLoading}
-                                                data-testid="retry-weather-button"
+                                                data-testid="retry-location-button"
                                                 className="rounded-lg bg-(--accent-tertiary) px-4 py-2 text-sm font-semibold text-white hover:opacity-90 hover:shadow-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition[opacity, shadow] duration-200"
                                             >
                                                 Try again
                                             </button>
+                                        )}
 
-                                            <button
-                                                type="button"
-                                                onClick={handleChangeLocation}
-                                                disabled={isLoading}
-                                                data-testid="change-location-button"
-                                                className="rounded-lg border border-(--card-border) bg-background px-4 py-2 text-sm font-semibold text-foreground cursor-pointer hover:border-(--accent-primary) hover:text-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-50 transition[border, color] duration-200"
-                                            >
-                                                Change location
-                                            </button>
-                                        </>
-                                    )}
-                                </div>
+                                        <button
+                                            type="button"
+                                            onClick={handleSearchInsteadClick}
+                                            data-testid="search-location-button"
+                                            className="rounded-lg border border-(--card-border) bg-background px-4 py-2 text-sm font-semibold text-foreground cursor-pointer hover:border-(--accent-primary) hover:text-(--accent-primary) transition[border, color] duration-200"
+                                        >
+                                            Search instead
+                                        </button>
+                                    </div>
+                                )}
+
+                                {activeError.type === "weather" && (
+                                    <div className="mt-4 flex flex-wrap gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={handleRetryWeather}
+                                            disabled={isLoading}
+                                            data-testid="retry-weather-button"
+                                            className="rounded-lg bg-(--accent-tertiary) px-4 py-2 text-sm font-semibold text-white hover:opacity-90 hover:shadow-md cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition[opacity, shadow] duration-200"
+                                        >
+                                            Try again
+                                        </button>
+
+                                        <button
+                                            type="button"
+                                            onClick={handleChangeLocation}
+                                            disabled={isLoading}
+                                            data-testid="change-location-button"
+                                            className="rounded-lg border border-(--card-border) bg-background px-4 py-2 text-sm font-semibold text-foreground cursor-pointer hover:border-(--accent-primary) hover:text-(--accent-primary) disabled:cursor-not-allowed disabled:opacity-50 transition[border, color] duration-200"
+                                        >
+                                            Change location
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>

@@ -1,0 +1,71 @@
+version: 2
+updates:
+    - package-ecosystem: npm
+      directory: /
+      schedule:
+          interval: "cron"
+          cronjob: "0 6 * * 1"
+      open-pull-requests-limit: 10
+      cooldown:
+          default-days: 1
+      commit-message:
+          prefix: "dependabot(npm)"
+      labels:
+          - "dependencies"
+          - "dependabot:npm"
+      groups:
+          storybook:
+              patterns:
+                  - "@storybook/*"
+                  - "storybook*"
+                  - "@chromatic-com/storybook"
+                  - "eslint-plugin-storybook"
+          vitest-and-testing:
+              patterns:
+                  - "vitest"
+                  - "@vitest/*"
+                  - "@testing-library/*"
+                  - "jsdom"
+                  - "msw*"
+                  - "playwright"
+          eslint:
+              patterns:
+                  - "eslint"
+                  - "eslint-*"
+                  - "@eslint/*"
+                  - "@typescript-eslint/*"
+                  - "typescript-eslint"
+                  - "globals"
+          tailwind:
+              patterns:
+                  - "tailwindcss"
+                  - "@tailwindcss/*"
+          next-and-react:
+              patterns:
+                  - "next"
+                  - "react"
+                  - "react-dom"
+                  - "@types/react"
+                  - "@types/react-dom"
+          typescript-and-vite:
+              patterns:
+                  - "typescript"
+                  - "vite"
+
+    - package-ecosystem: github-actions
+      directory: /
+      schedule:
+          interval: "cron"
+          cronjob: "0 6 * * 1"
+      open-pull-requests-limit: 10
+      cooldown:
+          default-days: 1
+      commit-message:
+          prefix: "dependabot(ci)"
+      labels:
+          - "dependencies"
+          - "dependabot:github-actions"
+      groups:
+          github-actions:
+              patterns:
+                  - "*"

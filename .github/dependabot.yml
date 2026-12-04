@@ -53,7 +53,9 @@ updates:
                   - "vite"
 
     - package-ecosystem: github-actions
-      directory: /
+      directory:
+          - "/"
+          - "/.github/actions/*"
       schedule:
           interval: "cron"
           cronjob: "0 6 * * 1"

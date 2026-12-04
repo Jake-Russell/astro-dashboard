@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { http, HttpResponse } from "msw";
 import { expect, mocked, waitFor } from "storybook/test";
 import { getCurrentPosition } from "services/geolocationService";
+import { getLatLng } from "utils/getLocationData";
 import {
     getMswLocationReverseLoader,
     getMswLocationSearchLoader,
@@ -160,6 +161,13 @@ export const WithSearchLocationApiError: Story = {
     parameters: {
         ...SuccessSearchingLocation.parameters,
         msw: { handlers: [getMswLocationReverseLoader(), getMswLocationSearchLoader(500)] },
+    },
+};
+
+export const WithUnexpectedSearchError: Story = {
+    ...SuccessSearchingLocation,
+    beforeEach() {
+        mocked(getLatLng).mockRejectedValueOnce("Unexpected search failure");
     },
 };
 

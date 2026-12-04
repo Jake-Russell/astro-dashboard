@@ -59,7 +59,7 @@
         "msw": "^3.0.8",
         "msw-storybook-addon": "^3.0.3",
         "playwright": "^1.65.2",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "storybook": "^11.0.1",
         "storybook-addon-mock-date": "^4.0.0",
         "tailwindcss": "^4.3.5",

@@ -187,19 +187,48 @@ export const ScrollableOnMobile: Story = {
     globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
-export const WithTooltipActive: Story = {
+export const ScrolledFromLeft: Story = {
+    ...ScrollableOnMobile,
+    play: async ({ canvasElement }) => {
+        const scrollContainer = canvasElement.querySelector<HTMLElement>(".overflow-x-auto");
+        expect(scrollContainer).not.toBeNull();
+        scrollContainer!.scrollLeft = 10;
+        scrollContainer!.dispatchEvent(new Event("scroll", { bubbles: true }));
+    },
+};
+
+export const WithTooltipActiveBelow: Story = {
     ...Default,
     play: async ({ canvas, userEvent }) => {
         const firstBar = canvas.getAllByRole("button")[0];
         await userEvent.hover(firstBar);
+        expect(canvas.getByTestId("night-score-chart-tooltip")).toHaveAttribute(
+            "data-placement",
+            "below",
+        );
+    },
+};
+
+export const WithTooltipActiveAbove: Story = {
+    ...Default,
+    play: async ({ canvas, userEvent }) => {
+        const bars = canvas.getAllByRole("button");
+        await userEvent.hover(bars[bars.length - 1]);
+        expect(canvas.getByTestId("night-score-chart-tooltip")).toHaveAttribute(
+            "data-placement",
+            "above",
+        );
     },
 };
 
 export const HoverShowsTooltip: Story = {
-    ...WithTooltipActive,
+    ...WithTooltipActiveBelow,
     play: async ({ context, canvas }) => {
-        await WithTooltipActive.play!(context);
-        expect(canvas.getByTestId("night-score-chart-tooltip")).toBeInTheDocument();
+        await WithTooltipActiveBelow.play!(context);
+        expect(canvas.getByTestId("night-score-chart-tooltip")).toHaveAttribute(
+            "data-placement",
+            "below",
+        );
     },
     parameters: { chromatic: { disableSnapshot: true } },
 };

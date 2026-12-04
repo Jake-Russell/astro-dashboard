@@ -61,6 +61,7 @@ export const NightScoreChart: FunctionComponent<NightScoreChartProps> = ({
     if (!chart) return null;
 
     const activePoint = activeIndex !== undefined ? chart.points[activeIndex] : undefined;
+    const tooltipPlacement = activePoint && activePoint.y < CHART_HEIGHT / 3 ? "below" : "above";
 
     return (
         <div className="relative">
@@ -97,29 +98,35 @@ export const NightScoreChart: FunctionComponent<NightScoreChartProps> = ({
                                 );
                             })}
                         </div>
+                        {activePoint && (
+                            <div
+                                className="absolute pointer-events-none px-2 py-1 rounded-md bg-(--card-bg) border border-(--card-border) shadow-sm text-xs whitespace-nowrap z-10"
+                                style={{
+                                    left: `${(activePoint.x / chart.chartWidth) * 100}%`,
+                                    top: `${(activePoint.y / CHART_HEIGHT) * 100}%`,
+                                    transform:
+                                        tooltipPlacement === "below"
+                                            ? "translate(-50%, 16px)"
+                                            : "translate(-50%, calc(-100% - 16px))",
+                                }}
+                                data-testid="night-score-chart-tooltip"
+                                data-placement={tooltipPlacement}
+                            >
+                                <p className="font-semibold text-foreground">
+                                    {getFormattedTime(activePoint.hour.time, latitude, longitude)}
+                                    {" - "}
+                                    {getFormattedTime(
+                                        activePoint.hour.endTime,
+                                        latitude,
+                                        longitude,
+                                    )}
+                                </p>
+                                <p className="text-center text-(--text-secondary)">
+                                    {activePoint.hour.score}/10
+                                </p>
+                            </div>
+                        )}
                     </div>
-
-                    {/* Tooltip */}
-                    {activePoint && (
-                        <div
-                            className="absolute pointer-events-none px-2 py-1 rounded-md bg-(--card-bg) border border-(--card-border) shadow-sm text-xs whitespace-nowrap z-10"
-                            style={{
-                                left: `${(activePoint.x / chart.chartWidth) * 100}%`,
-                                top: `${(activePoint.y / CHART_HEIGHT) * 100}%`,
-                                transform: "translate(-50%, calc(-100% - 48px))",
-                            }}
-                            data-testid="night-score-chart-tooltip"
-                        >
-                            <p className="font-semibold text-foreground">
-                                {getFormattedTime(activePoint.hour.time, latitude, longitude)}
-                                {" - "}
-                                {getFormattedTime(activePoint.hour.endTime, latitude, longitude)}
-                            </p>
-                            <p className="text-center text-(--text-secondary)">
-                                {activePoint.hour.score}/10
-                            </p>
-                        </div>
-                    )}
 
                     <div className="relative mt-1 h-8 px-4 text-xs text-(--text-secondary)">
                         {chart.points.map((point, index) => (

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { http, HttpResponse } from "msw";
 import { expect, mocked, waitFor } from "storybook/test";
 import { getCurrentPosition } from "services/geolocationService";
+import { getLatLng } from "utils/getLocationData";
 import {
     getMswLocationReverseLoader,
     getMswLocationSearchLoader,
@@ -82,9 +83,25 @@ export const SuccessSearchingLocation: Story = {
     ...Default,
     play: async ({ canvas, userEvent }) => {
         const input = canvas.getByTestId("location-input");
-
         await userEvent.type(input, "Test Location");
         await userEvent.click(canvas.getByTestId("search-button"));
+    },
+};
+
+export const WithOfflineError: Story = {
+    ...SuccessSearchingLocation,
+    beforeEach() {
+        const wasOnline = navigator.onLine;
+        Object.defineProperty(navigator, "onLine", { configurable: true, value: false });
+
+        return () =>
+            Object.defineProperty(navigator, "onLine", {
+                configurable: true,
+                value: wasOnline,
+            });
+    },
+    parameters: {
+        msw: { handlers: [http.get("/api/location/search", () => HttpResponse.error())] },
     },
 };
 
@@ -144,6 +161,13 @@ export const WithSearchLocationApiError: Story = {
     parameters: {
         ...SuccessSearchingLocation.parameters,
         msw: { handlers: [getMswLocationReverseLoader(), getMswLocationSearchLoader(500)] },
+    },
+};
+
+export const WithUnexpectedSearchError: Story = {
+    ...SuccessSearchingLocation,
+    beforeEach() {
+        mocked(getLatLng).mockRejectedValueOnce("Unexpected search failure");
     },
 };
 

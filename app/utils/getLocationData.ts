@@ -1,5 +1,12 @@
 import type { LocationReverseResponse, LocationSearchResponse } from "api/location/types";
 
+const getNetworkErrorMessage = (error: unknown): string => {
+    if (typeof navigator !== "undefined" && !navigator.onLine && error instanceof TypeError)
+        return "You appear to be offline. Check your internet connection and try again.";
+
+    return `Network error: ${error}`;
+};
+
 export async function getLatLng(location: string): Promise<LocationSearchResponse> {
     const errorResponse: LocationSearchResponse = { latitude: 0, longitude: 0, displayName: "" };
 
@@ -11,7 +18,7 @@ export async function getLatLng(location: string): Promise<LocationSearchRespons
 
         return data;
     } catch (err) {
-        return { ...errorResponse, error: `Network error: ${err}` };
+        return { ...errorResponse, error: getNetworkErrorMessage(err) };
     }
 }
 
@@ -31,6 +38,6 @@ export async function getLocationName(
 
         return data;
     } catch (err) {
-        return { ...errorResponse, error: `Network error: ${err}` };
+        return { ...errorResponse, error: getNetworkErrorMessage(err) };
     }
 }

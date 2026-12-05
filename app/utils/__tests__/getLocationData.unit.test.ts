@@ -10,7 +10,10 @@ import {
 
 describe("getLocationData", () => {
     beforeEach(() => vi.resetAllMocks());
-    afterEach(() => vi.restoreAllMocks());
+    afterEach(() => {
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
 
     describe("getLatLng", () => {
         const baseErrorResponse: LocationSearchResponse = {
@@ -70,6 +73,18 @@ describe("getLocationData", () => {
             expect(result).toEqual({
                 ...baseErrorResponse,
                 error: "Network error: Error: Network fail",
+            });
+        });
+
+        it("should return an offline error, given fetch fails while the browser is offline", async () => {
+            vi.stubGlobal("navigator", { onLine: false });
+            vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+
+            const result = await getLatLng("Swindon");
+
+            expect(result).toEqual({
+                ...baseErrorResponse,
+                error: "You appear to be offline. Check your internet connection and try again.",
             });
         });
     });

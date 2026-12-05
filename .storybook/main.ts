@@ -11,6 +11,13 @@ const config: StorybookConfig = {
     ],
     framework: "@storybook/nextjs-vite",
     staticDirs: ["../public", "./static"],
+    viteFinal: async (viteConfig) => {
+        viteConfig.optimizeDeps = {
+            ...viteConfig.optimizeDeps,
+            include: [...(viteConfig.optimizeDeps?.include ?? []), "@sinonjs/fake-timers"],
+        };
+        return viteConfig;
+    },
 };
 
 export default config;

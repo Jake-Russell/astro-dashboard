@@ -7,6 +7,7 @@ import "../app/globals.css";
 
 sb.mock(import("../app/services/geolocationService.ts"), { spy: true });
 sb.mock(import("../app/components/contexts/AstronomyContext.tsx"), { spy: true });
+sb.mock(import("../app/utils/getLocationData.ts"), { spy: true });
 sb.mock(import("suncalc"), { spy: true });
 
 const preview: Preview = {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { FunctionComponent } from "react";
 import { Tile } from "atoms";
 import { getFormattedDateTime, getFormattedTime } from "utils/timeUtils";
@@ -11,6 +12,8 @@ export const NightWeatherForecastCard: FunctionComponent<NightWeatherForecastCar
     longitude,
     nightHours,
 }) => {
+    const [showMoonAltitude, setShowMoonAltitude] = useState(false);
+
     return (
         <Tile title="Weather" testId="weather-forecast-tile">
             <div className="w-full">
@@ -48,13 +51,40 @@ export const NightWeatherForecastCard: FunctionComponent<NightWeatherForecastCar
                                 )}
                             </p>
                         </div>
+                        <div className="mb-2 flex justify-end">
+                            <button
+                                type="button"
+                                role="switch"
+                                aria-label="Show Moon Altitude column"
+                                aria-checked={showMoonAltitude}
+                                onClick={() => setShowMoonAltitude((shown) => !shown)}
+                                className="flex items-center gap-2 rounded-md px-2 py-1 text-xs text-(--text-secondary) hover:bg-(--accent-primary)/5 cursor-pointer"
+                                data-testid="toggle-moon-altitude-button"
+                            >
+                                <span>Show Detailed Moon Alt.</span>
+                                <span
+                                    aria-hidden="true"
+                                    className={`flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                                        showMoonAltitude
+                                            ? "bg-(--accent-primary)"
+                                            : "bg-(--card-border)"
+                                    }`}
+                                >
+                                    <span
+                                        className={`h-3 w-3 rounded-full bg-white transition-transform ${
+                                            showMoonAltitude ? "translate-x-3" : "translate-x-0"
+                                        }`}
+                                    />
+                                </span>
+                            </button>
+                        </div>
                         <div
                             tabIndex={0}
                             role="region"
                             aria-label="Scrollable nightly weather forecast table"
                             className="max-h-96 overflow-y-auto outline-none rounded-lg"
                         >
-                            <table className="w-full border-separate border-spacing-y-2">
+                            <table className="w-full table-fixed border-separate border-spacing-y-2">
                                 <thead>
                                     <tr className="text-xs font-bold text-(--text-secondary) uppercase tracking-widest">
                                         <th
@@ -71,22 +101,26 @@ export const NightWeatherForecastCard: FunctionComponent<NightWeatherForecastCar
                                         </th>
                                         <th
                                             scope="col"
-                                            className="text-center border-b border-(--card-border) pb-3"
+                                            className={`${showMoonAltitude ? "text-center" : "text-right"} border-b border-(--card-border) pb-3`}
                                         >
                                             Cloud %
                                         </th>
-                                        <th
-                                            scope="col"
-                                            className="text-center border-b border-(--card-border) pb-3"
-                                        >
-                                            Moon Alt.
-                                        </th>
+                                        {showMoonAltitude && (
+                                            <th
+                                                scope="col"
+                                                className="text-right border-b border-(--card-border) pb-3"
+                                            >
+                                                Moon Alt.
+                                            </th>
+                                        )}
                                     </tr>
                                 </thead>
 
                                 <tbody>
                                     {nightHours.map(({ dt, weather, clouds }) => {
-                                        const moonAlt = getMoonAltitude(dt, latitude, longitude);
+                                        const moonAlt = showMoonAltitude
+                                            ? getMoonAltitude(dt, latitude, longitude)
+                                            : null;
 
                                         return (
                                             <tr
@@ -110,32 +144,36 @@ export const NightWeatherForecastCard: FunctionComponent<NightWeatherForecastCar
                                                     </div>
                                                 </td>
 
-                                                <td className="py-3 text-center">
+                                                <td
+                                                    className={`py-3 ${showMoonAltitude ? "text-center" : "text-right"}`}
+                                                >
                                                     <span className="inline-block px-2 py-1 rounded-lg bg-(--accent-primary)/10 text-xs font-semibold text-(--accent-primary)">
                                                         {clouds}%
                                                     </span>
                                                 </td>
 
-                                                <td className="py-3 text-center">
-                                                    <div className="flex items-center justify-center gap-2">
-                                                        <span
-                                                            aria-hidden="true"
-                                                            className="hidden sm:inline-block text-lg"
-                                                            style={{
-                                                                transform: `rotate(${moonAlt * -1}deg)`,
-                                                            }}
-                                                        >
-                                                            →
-                                                        </span>
-
-                                                        <span className="text-sm text-(--text-secondary)">
-                                                            <span className="sr-only">
-                                                                Moon bearing{" "}
+                                                {moonAlt !== null && (
+                                                    <td className="py-3 text-right">
+                                                        <div className="flex items-center justify-end gap-2">
+                                                            <span
+                                                                aria-hidden="true"
+                                                                className="hidden sm:inline-block text-lg"
+                                                                style={{
+                                                                    transform: `rotate(${moonAlt * -1}deg)`,
+                                                                }}
+                                                            >
+                                                                →
                                                             </span>
-                                                            {moonAlt.toFixed(2)}°
-                                                        </span>
-                                                    </div>
-                                                </td>
+
+                                                            <span className="text-sm text-(--text-secondary)">
+                                                                <span className="sr-only">
+                                                                    Moon bearing{" "}
+                                                                </span>
+                                                                {moonAlt.toFixed(2)}°
+                                                            </span>
+                                                        </div>
+                                                    </td>
+                                                )}
                                             </tr>
                                         );
                                     })}

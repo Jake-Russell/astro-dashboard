@@ -23,6 +23,8 @@ export const AstroScoreCard: FunctionComponent<AstroScoreCardProps> = ({
     onAnnouncement,
 }) => {
     const moonIllumination = getMoonIllumination(moonPhase);
+    const maxMoonIlluminationPoints = (MOON_WEIGHT * MOON_ILLUMINATION_WEIGHT) / 10;
+    const maxMoonAltitudePoints = (MOON_WEIGHT * MOON_ALTITUDE_WEIGHT) / 10;
 
     const {
         currentScore,
@@ -203,20 +205,28 @@ export const AstroScoreCard: FunctionComponent<AstroScoreCardProps> = ({
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-4 pt-1 text-xs text-(--text-secondary) text-center">
-                                            <p>
-                                                <span className="font-medium text-(--text-primary)">
+                                            <div>
+                                                <p className="font-medium text-(--text-primary)">
                                                     Illumination{" "}
                                                     {currentBreakdown.moon.illumination.toFixed(1)}{" "}
-                                                    / {MOON_ILLUMINATION_WEIGHT}
-                                                </span>
-                                            </p>
-                                            <p>
-                                                <span className="font-medium text-(--text-primary)">
+                                                    / {maxMoonIlluminationPoints.toFixed(1)} pts
+                                                </p>
+                                                <p>
+                                                    How much of the Moon is lit; less means more
+                                                    points.
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <p className="font-medium text-(--text-primary)">
                                                     Altitude{" "}
                                                     {currentBreakdown.moon.altitude.toFixed(1)} /{" "}
-                                                    {MOON_ALTITUDE_WEIGHT}
-                                                </span>
-                                            </p>
+                                                    {maxMoonAltitudePoints.toFixed(1)} pts
+                                                </p>
+                                                <p>
+                                                    Moon&apos;s angle above the horizon; lower or
+                                                    below means more points.
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

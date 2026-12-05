@@ -150,7 +150,7 @@ export const AstroDashboard = () => {
                         <div className="text-center space-y-4 flex flex-col items-center">
                             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold max-w-[calc(100vw-140px)]">
                                 <span className="bg-linear-to-r from-(--accent-primary) via-(--accent-secondary) to-(--accent-tertiary) bg-clip-text text-transparent">
-                                    Astro Dashboard
+                                    Star Grade
                                 </span>
                             </h1>
 

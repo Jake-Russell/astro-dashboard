@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { userEvent } from "storybook/test";
 import { mockLat, mockLng } from "mocks/mockLocationData";
 import { mockDayData, mockHourlyData } from "mocks/mockWeatherData";
 import { getNightForecastHours } from "utils/nightForecastUtils";
@@ -21,6 +22,14 @@ export const Default: Story = {
         latitude: mockLat,
         longitude: mockLng,
         nightHours: mockNightHours,
+    },
+};
+
+export const WithDetailedMoonAltitude: Story = {
+    ...Default,
+    play: async ({ canvas }) => {
+        const moonAltitudeButton = canvas.getByTestId("toggle-moon-altitude-button");
+        await userEvent.click(moonAltitudeButton);
     },
 };
 

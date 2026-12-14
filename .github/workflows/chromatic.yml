@@ -15,8 +15,7 @@ permissions:
 
 jobs:
     Chromatic:
-        if: contains(github.event.pull_request.title, 'storybook')
-        # if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.title, 'storybook')
+        if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.title, 'storybook')
         runs-on: ubuntu-latest
 
         steps:

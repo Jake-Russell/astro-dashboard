@@ -1,7 +1,6 @@
 name: Chromatic
 
 on:
-    workflow_dispatch:
     pull_request:
     push:
         branches:
@@ -16,6 +15,7 @@ permissions:
 
 jobs:
     Chromatic:
+        if: github.actor != 'dependabot[bot]' || contains(github.event.pull_request.title, 'storybook')
         runs-on: ubuntu-latest
 
         steps:

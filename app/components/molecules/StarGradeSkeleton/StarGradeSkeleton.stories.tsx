@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { AstroDashboardSkeleton } from "./AstroDashboardSkeleton";
+import { StarGradeSkeleton } from "./StarGradeSkeleton";
 
 const meta = {
-    component: AstroDashboardSkeleton,
-} satisfies Meta<typeof AstroDashboardSkeleton>;
+    component: StarGradeSkeleton,
+} satisfies Meta<typeof StarGradeSkeleton>;
 
 export default meta;
 

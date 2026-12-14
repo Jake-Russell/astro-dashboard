@@ -1,1 +1,0 @@
-export { AstroDashboardSkeleton } from "./AstroDashboardSkeleton";

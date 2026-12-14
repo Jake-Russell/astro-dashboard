@@ -1,4 +1,4 @@
-export * from "./AstroDashboardSkeleton";
+export * from "./StarGradeSkeleton";
 export * from "./AstroScoreCard";
 export * from "./LocationSelectorCard";
 export * from "./MoonPhaseCard";

@@ -9,7 +9,10 @@ export async function GET(request: NextRequest) {
     if (!location)
         return NextResponse.json({ error: "Location parameter is required" }, { status: 400 });
 
-    const url = `${NOMINATIM_BASE_URL}/search?q=${location}&format=json&limit=1`;
+    const url = new URL("/search", NOMINATIM_BASE_URL);
+    url.searchParams.set("q", location);
+    url.searchParams.set("format", "json");
+    url.searchParams.set("limit", "1");
 
     try {
         const res = await fetch(url, {

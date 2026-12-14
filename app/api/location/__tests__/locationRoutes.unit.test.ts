@@ -29,6 +29,23 @@ describe("Location API routes", () => {
             expect(await response.json()).toEqual({ error: "Location parameter is required" });
         });
 
+        it("should keep special characters within the upstream location query", async () => {
+            request = new NextRequest(
+                "https://example.com/api/location/search?location=Paris%26format%3Dxml%26limit%3D100",
+            );
+            fetchMock.mockResolvedValueOnce({
+                ok: true,
+                json: vi.fn().mockResolvedValueOnce([]),
+            });
+
+            await searchGET(request);
+
+            const upstreamUrl = new URL(fetchMock.mock.calls[0][0]);
+            expect(upstreamUrl.searchParams.get("q")).toBe("Paris&format=xml&limit=100");
+            expect(upstreamUrl.searchParams.get("format")).toBe("json");
+            expect(upstreamUrl.searchParams.get("limit")).toBe("1");
+        });
+
         it("should return Nominatim API errors as-is", async () => {
             fetchMock.mockResolvedValueOnce({
                 ok: false,

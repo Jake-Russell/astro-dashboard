@@ -13,3 +13,9 @@
 .twinkle {
     animation: twinkle 3s infinite ease-in-out;
 }
+
+@media (display-mode: standalone), (prefers-reduced-motion: reduce) {
+    .twinkle {
+        animation: none;
+    }
+}

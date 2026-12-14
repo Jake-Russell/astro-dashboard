@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Star Grade
 
-## Getting Started
+Star Grade helps you assess stargazing conditions for a location using the
+weather forecast, moon phase, and sun cycle.
 
-First, run the development server:
+Production site: [star-grade.vercel.app](https://star-grade.vercel.app)
+
+## Requirements
+
+- Node.js `24.19.0` (see `.nvmrc`)
+- npm
+- An OpenWeather API key with access to the One Call API
+
+## Local development
+
+Install dependencies and create a local environment file:
+
+```bash
+npm ci
+cp .env.example .env
+```
+
+Set `OPEN_WEATHER_MAP_APP_ID` in `.env` to your OpenWeather API key. Keep this
+key server-side; do not expose it through a `NEXT_PUBLIC_` variable or commit
+the `.env` file.
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Application routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — stargazing dashboard
+- `/api/weather?lat=<latitude>&lon=<longitude>` — weather and astronomy data
+  from OpenWeather
+- `/api/location/search?location=<query>` — location search via Nominatim
+- `/api/location/reverse?lat=<latitude>&lon=<longitude>` — reverse geocoding
+  via Nominatim
+- `/robots.txt` and `/sitemap.xml` — crawler metadata for the production URL
 
-## Learn More
+The location APIs call the public Nominatim service. Vercel-side rate limiting
+is configured outside this repository; keep those rules enabled for the API
+routes and observe the
+[Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/).
 
-To learn more about Next.js, take a look at the following resources:
+## Validation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run lint
+npm run test:coverage
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The test command includes the Storybook browser tests and requires the
+Playwright Chromium browser. In a fresh local environment, install it with:
 
-## Deploy on Vercel
+```bash
+npx playwright install chromium
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Pull requests run lint, tests with coverage thresholds, dependency audit,
+Storybook build, and production build in GitHub Actions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+The application is deployed on Vercel. Configure
+`OPEN_WEATHER_MAP_APP_ID` in the Vercel project's environment variables for
+each environment that needs to serve weather requests (Production, Preview,
+and Development as appropriate). Deployments require Node.js `24.19.0` or
+newer.
+
+The canonical URL used by page metadata, `robots.txt`, and `sitemap.xml` is
+`https://star-grade.vercel.app`. If the production domain changes, update the
+`siteUrl` in `app/layout.tsx`, `app/robots.ts`, and `app/sitemap.ts` together.
+Verify the production deployment, API routes, environment variable, and
+Vercel-side rate limiting after changing deployment settings.

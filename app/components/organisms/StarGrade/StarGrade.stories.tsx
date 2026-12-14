@@ -8,10 +8,10 @@ import {
     getMswLocationSearchLoader,
     getMswWeatherLoader,
 } from "storybook/mswHelpers";
-import { AstroDashboard } from "./AstroDashboard";
+import { StarGrade } from "./StarGrade";
 
 const meta = {
-    component: AstroDashboard,
+    component: StarGrade,
     decorators: [
         (Story) => (
             <AstronomyProvider>
@@ -19,7 +19,7 @@ const meta = {
             </AstronomyProvider>
         ),
     ],
-} satisfies Meta<typeof AstroDashboard>;
+} satisfies Meta<typeof StarGrade>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

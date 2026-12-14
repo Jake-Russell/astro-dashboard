@@ -36,7 +36,7 @@ const SkeletonRow = () => (
     </div>
 );
 
-export const AstroDashboardSkeleton = () => {
+export const StarGradeSkeleton = () => {
     return (
         <>
             <style>{shimmerKeyframes}</style>

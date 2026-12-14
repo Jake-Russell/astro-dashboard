@@ -1,10 +1,10 @@
 import { AstronomyProvider } from "./components/contexts/AstronomyContext";
-import { AstroDashboard } from "organisms/AstroDashboard";
+import { StarGrade } from "organisms/StarGrade";
 
 const Page = () => {
     return (
         <AstronomyProvider>
-            <AstroDashboard />
+            <StarGrade />
         </AstronomyProvider>
     );
 };

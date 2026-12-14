@@ -4,7 +4,7 @@ import type { WeatherResponse } from "api/weather/types";
 import { StarsBackground, ThemeToggle, Tile } from "atoms";
 import { useAstronomy } from "contexts/AstronomyContext";
 import {
-    AstroDashboardSkeleton,
+    StarGradeSkeleton,
     AstroScoreCard,
     LocationSelector,
     MoonPhaseCard,
@@ -86,7 +86,7 @@ const getScoreCardData = (
     };
 };
 
-export const AstroDashboard = () => {
+export const StarGrade = () => {
     const { latitude, longitude, weatherData, weatherDataError, loadingState } = useAstronomy();
     const [astroAnnouncement, setAstroAnnouncement] = useState("");
 
@@ -150,7 +150,7 @@ export const AstroDashboard = () => {
                         <div className="text-center space-y-4 flex flex-col items-center">
                             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold max-w-[calc(100vw-140px)]">
                                 <span className="bg-linear-to-r from-(--accent-primary) via-(--accent-secondary) to-(--accent-tertiary) bg-clip-text text-transparent">
-                                    Astro Dashboard
+                                    Star Grade
                                 </span>
                             </h1>
 
@@ -192,7 +192,7 @@ export const AstroDashboard = () => {
                         </Tile>
                     )}
 
-                    {isLoading && <AstroDashboardSkeleton />}
+                    {isLoading && <StarGradeSkeleton />}
 
                     {/* Loaded dashboard */}
                     {!isLoading && hasWeatherData && (
